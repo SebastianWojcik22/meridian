@@ -1,0 +1,12 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install --legacy-peer-deps",
+  "functions": {
+    "app/api/chat/route.ts":    { "maxDuration": 60 },
+    "app/api/ingest/route.ts":  { "maxDuration": 120 },
+    "app/api/reports/route.ts": { "maxDuration": 60 },
+    "app/api/webhook/route.ts": { "maxDuration": 60 }
+  }
+}

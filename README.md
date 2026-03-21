@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meridian – AI Project Intelligence
 
-## Getting Started
+> **Ask your project data any question. Get instant answers, automated code review, and weekly reports.**
 
-First, run the development server:
+Meridian connects to your existing tools (GitHub, Jira, Notion, Linear, Slack) and uses AI to give you real answers — based on your actual data, not guesswork.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![LangChain](https://img.shields.io/badge/LangGraph-1.x-green?style=for-the-badge)](https://langchain.com/)
+
+---
+
+## What it does – in plain English
+
+Imagine hiring a very smart assistant. On day one, you give them access to everything: all your tickets in Jira, all your docs in Notion, all your code on GitHub, all your messages on Slack. They read everything and remember it all. From that moment, you can ask them anything about your project — and they answer based on **real data**, not memory or guesswork.
+
+### 4 core features
+
+**1. Chat – ask anything about your project**
+> *"What's blocking Sprint 3?"* → "GitHub Issue #47 has been waiting for review for 5 days. Jira PROJ-23 is blocked by a staging environment issue."
+
+**2. Automatic Code Review – triggered by every Pull Request**
+Every time a developer opens a PR on GitHub, Meridian automatically analyzes the code. For each problem:
+- 🔴 **What's wrong** – explained in plain language
+- 💡 **How to fix it** – with corrected code
+- 📚 **Why it matters** – so the developer learns, not just copy-pastes
+
+**3. Automated Reports** – generated every Friday without anyone clicking anything
+
+**4. Smart Alerts** – Slack notification when a critical issue is detected immediately, not in Friday's report
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| AI Agents | **LangGraph 1.x** (multi-agent graph) |
+| LLM | **Anthropic Claude** (claude-sonnet-4-6) |
+| Embeddings | OpenAI text-embedding-3-small |
+| Vector DB | **Supabase pgvector** (PostgreSQL) |
+| RAG | LangChain retriever + cosine similarity search |
+| Observability | **LangSmith** (full agent tracing) |
+| UI | shadcn/ui + Tailwind + Recharts |
+| Integrations | GitHub, Jira, Notion, Linear, Slack |
+| Deploy | Vercel |
+
+### Agent Architecture
+
+```
+User Question → Router → Researcher (RAG) → Analyst → [Code Review?] → Reporter → Alerter
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/yourusername/meridian
+cd meridian
+npm install --legacy-peer-deps
+cp .env.example .env.local   # fill in your API keys
+npm run dev
+```
 
-## Learn More
+Run the Supabase schema once: copy `supabase/schema.sql` into Supabase SQL Editor.
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example` for all required environment variables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+meridian/
+├── app/api/           ← chat, ingest, metrics, reports, webhook
+├── components/        ← chat, dashboard, code-review, reports panels
+├── lib/
+│   ├── agents/        ← LangGraph orchestrator (6 agent nodes)
+│   ├── ingestion/     ← GitHub, Notion, Jira, Linear, Slack connectors
+│   ├── rag/           ← embedder + pgvector retriever
+│   └── supabase/      ← database client
+├── types/             ← TypeScript interfaces
+└── supabase/schema.sql
+```
