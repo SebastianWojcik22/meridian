@@ -20,23 +20,27 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: 'Query is required' }, { status: 400 })
   }
 
-  const graph = getMeridianGraph()
+  try {
+    const graph = getMeridianGraph()
 
-  // Uruchamiamy graf z początkowym stanem
-  const result = await graph.invoke({
-    messages:    [],
-    query:       query.trim(),
-    context:     [],
-    shouldAlert: false,
-    isDemoMode:  isDemoMode || !process.env.OPENAI_API_KEY,
-    projectId:   projectId,
-  })
+    const result = await graph.invoke({
+      messages:    [],
+      query:       query.trim(),
+      context:     [],
+      shouldAlert: false,
+      isDemoMode:  isDemoMode || !process.env.OPENAI_API_KEY,
+      projectId:   projectId,
+    })
 
-  // Zwracamy pełną odpowiedź z wynikami wszystkich agentów
-  return Response.json({
-    message:    result.report ?? 'Brak odpowiedzi',
-    sources:    result.context ?? [],
-    codeIssues: result.codeReview ?? [],
-    analysis:   result.analysis,
-  })
+    return Response.json({
+      message:    result.report ?? 'Brak odpowiedzi',
+      sources:    result.context ?? [],
+      codeIssues: result.codeReview ?? [],
+      analysis:   result.analysis,
+    })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error('[/api/chat] Error:', message)
+    return Response.json({ error: message }, { status: 500 })
+  }
 }
