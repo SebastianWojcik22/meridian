@@ -30,8 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files – NIE commituj prawdziwych kluczy
+.env
+.env.local
+.env.*.local
+# .env.example jest bezpieczny (brak kluczy) – commitujemy go
+
 
 # vercel
 .vercel

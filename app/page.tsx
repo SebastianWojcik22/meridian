@@ -7,7 +7,8 @@ import { ChatPanel } from '@/components/chat/ChatPanel'
 import { DashboardPanel } from '@/components/dashboard/DashboardPanel'
 import { CodeReviewPanel } from '@/components/code-review/CodeReviewPanel'
 import { ReportsPanel } from '@/components/reports/ReportsPanel'
-import { BrainCircuit, LayoutDashboard, Code2, FileText, Zap } from 'lucide-react'
+import { MemoryPanel } from '@/components/memory/MemoryPanel'
+import { BrainCircuit, LayoutDashboard, Code2, FileText, Zap, Brain } from 'lucide-react'
 
 export default function Home() {
   const [isDemoMode, setIsDemoMode] = useState(true)
@@ -83,6 +84,10 @@ export default function Home() {
               <FileText className="w-4 h-4 mr-2" />
               Raporty
             </TabsTrigger>
+            <TabsTrigger value="memory" className="data-[state=active]:bg-violet-600 data-[state=active]:text-white">
+              <Brain className="w-4 h-4 mr-2" />
+              Pamięć AI
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="chat">
@@ -99,6 +104,10 @@ export default function Home() {
 
           <TabsContent value="reports">
             <ReportsPanel isDemoMode={isDemoMode} />
+          </TabsContent>
+
+          <TabsContent value="memory">
+            <MemoryPanel isDemoMode={isDemoMode} />
           </TabsContent>
         </Tabs>
       </main>
